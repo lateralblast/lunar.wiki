@@ -17,6 +17,8 @@ https://help.ubuntu.com/13.10/serverguide/security.html
 Example usage
 -------------
 
+This output is in an older format.
+
 ```
 # ./lunar.sh -a
 

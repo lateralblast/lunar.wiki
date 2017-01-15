@@ -25,20 +25,12 @@ More Information
 
 For more information refer to wiki:
 
-https://github.com/lateralblast/lunar/wiki
+(Usage)[Usage]
 
-Usage:
+(Ubuntu)[Ubuntu]
 
-https://github.com/lateralblast/lunar/wiki/usage
+(Solaris 11)[Solaris_11]
 
-Ubuntu:
+(CentOS)[CentOS]
 
-https://github.com/lateralblast/lunar/wiki/ubuntu
-
-Solaris 11:
-
-https://github.com/lateralblast/lunar/wiki/solaris11
-
-CentOS:
-
-https://github.com/lateralblast/lunar/wiki/centos
+(Amazon Linux)[Amazon]

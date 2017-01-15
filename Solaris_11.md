@@ -12,6 +12,8 @@ http://docs.oracle.com/cd/E23824_01/html/819-3195/index.html
 Example Usage
 -------------
 
+This output is in an older format.
+
 ```
 # ./lunar.sh -a
 
