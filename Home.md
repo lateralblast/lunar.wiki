@@ -25,12 +25,12 @@ More Information
 
 For more information refer to wiki:
 
-(Usage)[Usage]
+[Usage](Usage)
 
-(Ubuntu)[Ubuntu]
+[Ubuntu](Ubuntu)
 
-(Solaris 11)[Solaris_11]
+[Solaris 11](Solaris_11)
 
-(CentOS)[CentOS]
+[CentOS](CentOS)
 
-(Amazon Linux)[Amazon]
+[Amazon Linux](Amazon)
