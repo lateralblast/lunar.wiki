@@ -1,5 +1,5 @@
-Ubuntu
-======
+AWS
+===
 
 CIS benchmarks:
 
