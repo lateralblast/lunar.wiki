@@ -34,3 +34,5 @@ For more information refer to wiki:
 [CentOS](CentOS)
 
 [Amazon Linux](Amazon)
+
+[AWS](AWS)
