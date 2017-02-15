@@ -1,3 +1,5 @@
+[[aws.jpg]]
+
 Amazon Linux
 ============
 
