@@ -1,4 +1,4 @@
-![alt tag](https://raw.githubusercontent.com/lateralblast/lunar.wiki/master/docker.jpg)
+[[docker.jpg]]
 
 Docker
 ======
