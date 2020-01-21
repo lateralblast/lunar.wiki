@@ -30,6 +30,8 @@ For more information refer to wiki:
 
 [Usage](Usage)
 
+[Ansible](Ansible)
+
 [Ubuntu](Ubuntu)
 
 [Solaris 11](Solaris_11)
