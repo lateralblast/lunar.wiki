@@ -4,35 +4,120 @@ Usage
 ```
 ./lunar.sh -h
 
-Usage: ./lunar.sh -[a|A|s|S|d|p|c|l|h|H|c|C|D|V|n] -[u] -[o] -[t]
+Usage: ./lunar.sh -switch|--switch
 
--a: Run in audit mode (for Operating Systems - no changes made to system)
--A: Run in audit mode (for Operating Systems - no changes made to system)
-    [includes filesystem checks which take some time]
--n: Output ansible code segments
--w: Run in audit mode (for AWS - no changes made to system)
--d: Run in audit mode (for Docker - no changes made to system)
--x: Run in recommendations mode (for AWS - no changes made to system)
--s: Run in selective mode (only run tests you want to)
--R: Print information for a specific test
--S: List all UNIX functions available to selective mode
--W: List all AWS functions available to selective mode
--D: List all Docker functions available to selective mode
--l: Run in lockdown mode (for Operating Systems - changes made to system)
--L: Run in lockdown mode (for Operating Systems - changes made to system)
-    [includes filesystem checks which take some time]
--C: Show changes previously made to system
--c: Run docker-compose testing suite (runs lunar in audit mode without making changes)
--D: Run docker-compose testing suite (drops to shell in order to do more testing)
--o: Set docker OS or container name
--t: Set docker tag
--p: Show previously versions of file
--u: Undo lockdown (for Operating Systems - changes made to system)
--h: Display help
--H: Display usage
--V: Display version
--v: Verbose mode [used with -a and -A]
-    [Provides more information about the audit taking place]]
+switch(s):
+---------
+-1|--list)
+  List changes/backups
+-2|--*tests)
+  Print tests
+-3|--printfunct)
+  Print function
+-4|--dryrun)
+  Run in dryrun mode
+-8|--usesudo)
+  Use sudo
+-9|--shellcheck)
+  Run shellcheck against script
+-0|--force)
+  Force action
+-a|--audit)
+  Run in audit mode (for Operating Systems - no changes made to system)
+-A|--fullaudit)
+  Run in audit mode and include filesystems (for Operating Systems - no changes made to system)
+-b|--backups|--listbackups)
+  List backups
+-B|--basedir)
+  Set base directory
+-c|--codename|--distro)
+   Distro/Code name (used with docker/multipass)
+-C|--shell)
+  Run docker-compose testing suite (drops to shell in order to do more testing)
+-d|--dockeraudit)
+  Run in audit mode (for Docker - no changes made to system)
+-D|--dockertests)
+  List all Docker functions available to selective mode
+-e|--host)
+  Run in audit mode on external host (for Operating Systems - no changes made to system)
+-E|--hash|--passwordhash)
+  Password hash
+-f|--action)
+  Action (e.g delete - used with multipass)
+-F|--tempfile)
+  Temporary file to use for operations
+-g|--giturl)
+  Git URL for code to copy to container
+-G|--wheelgroup)
+  Set wheel group
+-h|--help)
+  Display help
+-H|--usage)
+  Display usage
+-i|--anacron)
+  Enable/Disable anacron
+-I|--type)
+  Audit type
+-k|--kubeaudit)
+  Run in audit mode (for Kubernetes - no changes made to system)
+-K|--function|--test)
+  Do a specific function
+-l|--lockdown)
+  Run in lockdown mode (for Operating Systems - changes made to system)
+-L|--fulllockdown|fulllock)
+  Run in lockdown mode (for Operating Systems - changes made to system)
+-m|--machine|--vm)
+  Set virtualisation type
+-M|--workdir)
+  Set work directory
+-n|--ansible)
+  Output ansible
+-N|--nocat)
+  Do output cat in score
+-o|--os|--osver)
+  Set OS version
+-O|--osinfo|--systeminfo)
+  Print OS/System information
+-p|--previous)
+  Print previous audit information
+-P|--sshsandbox|--sandbox)
+  Enable/Disabe SSH sandbox
+-q|--quiet|--nostrict)
+  Run in quiet mode
+-Q|--debug)
+  Run in debug mode
+-r|--awsregion|--region)
+  Set AWS region
+-R|--moduleinfo|--testinfo)
+  Print information about a module
+-s|--select|--check)
+  Run in selective mode (only run tests you want to)
+-S|--unixtests|--unix)
+  List UNIX tests
+-t|--tag|--name)
+  Set docker tag
+-T|--tempdir)
+  Set temp directoru
+-u|--undo)
+  Undo lockdown (for Operating Systems - changes made to system)
+-U|--dofiles)
+  Include filesystems
+-v|--verbose)
+  Run in verbose mode
+-V|--version)
+  Print version
+-w|--awsaudit)
+  Run in audit mode (for AWS - no changes made to system)
+-W|--awstests|--aws)
+  List all AWS functions available to selective mode
+-x|--awsrec)
+  Run in recommendations mode (for AWS - no changes made to system)
+-X|--strict)
+  Run shellcheck against script
+-z)
+  Run specified audit function in lockdown mode
+-Z|--changes|--listchanges)
+  List changes
 ```
 
 
@@ -54,15 +139,28 @@ Run in Audit Mode and provide more information:
 Display previous backups:
 
 ```
-./lunar.sh -b
+ ./lunar.sh -b
+
 Previous backups:
-21_12_2012_19_45_05  21_12_2012_20_35_54  21_12_2012_21_57_25
+
+/var/log/lunar/29_05_2025_20_32_55
+/var/log/lunar/29_05_2025_16_34_09
+/var/log/lunar/29_05_2025_16_17_32
+/var/log/lunar/29_05_2025_15_44_59
+/var/log/lunar/29_05_2025_17_18_14
+/var/log/lunar/29_05_2025_17_14_29
 ```
 
-Restore from previous backup:
+Restore everything from previous backup:
 
 ```
-./lunar.sh -u 21_12_2012_19_45_05
+./lunar.sh -u 29_05_2025_17_14_29
+```
+
+Restore a specific audit from previous backup:
+
+```
+./lunar.sh -s sudo_logfile -u 29_05_2025_20_32_55
 ```
 
 List tests:
@@ -75,6 +173,152 @@ Only run apache based tests:
 
 ```
 ./lunar.sh -s audit_apache
+```
+
+Run a specific audit:
+
+```
+./lunar.sh -s sudo_logfile
+
+# SYSTEM INFORMATION:
+
+Platform:   QEMU
+Processor:  aarch64
+Machine:    aarch64
+Vendor:     Ubuntu
+Name:       Linux
+Release:    24.04
+Version:    24
+Update:     04
+Minor Rev:  2
+Codename:   noble
+
+Running:    In audit mode (no changes will be made to system)
+
+Auditing:   Selecting sudo_logfile
+Module:     funct_audit_select
+# Module: audit_sudo_logfile
+#
+# Check sudo logfile
+#
+# Refer to Section(s) 5.2.3 Page(s) 585-7 CIS Ubuntu 24.04 Benchmark v1.0.0
+
+Module:     audit_sudo_logfile
+Checking:   Sudo logfile
+Module:     check_file_value_with_position
+Warning:    File "/etc/sudoers.d/logfile" does not exist
+Checking:   Value of "Defaults logfile" is set to "/var/log/sudo.log" in "/etc/sudoers.d/logfile"
+Warning:    Parameter "Defaults logfile" not set to "/var/log/sudo.log" in "/etc/sudoers.d/logfile" [1 Warning]
+[ Fix ]     echo 'Defaults logfile=/var/log/sudo.log' >> /etc/sudoers.d/logfile
+Module:     check_file_perms
+Checking:   File permissions on "/etc/sudoers.d/logfile"
+Warning:    File "/etc/sudoers.d/logfile" does not exist
+
+ \    /\    Tests:      1
+  )  ( ')   Passes:     0
+ (  /  )    Warnings:   1
+  \(__)|    Reboot:     Not Required
+```
+
+Run in a specific test in lockdown mode:
+
+```
+./lunar.sh -s sudo_logfile -l -8
+
+Warning:    This will alter the system
+Do you want to continue? (yes/no): yes
+
+# SYSTEM INFORMATION:
+
+Platform:   QEMU
+Processor:  aarch64
+Machine:    aarch64
+Vendor:     Ubuntu
+Name:       Linux
+Release:    24.04
+Version:    24
+Update:     04
+Minor Rev:  2
+Codename:   noble
+
+Running:    In lockdown mode (changes will be made to system)
+
+Auditing:   Selecting sudo_logfile
+Module:     funct_audit_select
+# Module: audit_sudo_logfile
+#
+# Check sudo logfile
+#
+# Refer to Section(s) 5.2.3 Page(s) 585-7 CIS Ubuntu 24.04 Benchmark v1.0.0
+
+Module:     audit_sudo_logfile
+Checking:   Sudo logfile
+Module:     check_file_value_with_position
+Warning:    File "/etc/sudoers.d/logfile" does not exist
+Checking:   Value of "Defaults logfile" is set to "/var/log/sudo.log" in "/etc/sudoers.d/logfile"
+Module:     backup_file
+Warning:    File "/etc/sudoers.d/logfile" does not exist
+Setting:    Value of "Defaults logfile" to "/var/log/sudo.log" in "/etc/sudoers.d/logfile"
+Executing:  echo 'Defaults logfile=/var/log/sudo.log' >> /etc/sudoers.d/logfile
+Module:     check_file_perms
+Checking:   File permissions on "/etc/sudoers.d/logfile"
+Module:     update_log_file
+Setting:    File "/etc/sudoers.d/logfile" to have correct permissions
+Executing:  chmod 440 /etc/sudoers.d/logfile
+Setting:    File "/etc/sudoers.d/logfile" to have correct owner
+Executing:  chown root:wheel /etc/sudoers.d/logfile
+chown: invalid group: ‘root:wheel’
+
+ \    /\    Tests:      3
+  )  ( ')   Lockdowns:  3
+ (  /  )
+  \(__)|    Reboot:     Not Required
+
+Backup:     /var/log/lunar/31_05_2025_15_13_53
+Restore:    ./lunar.sh -s  -u 31_05_2025_15_13_53 -8
+```
+
+Runs script in restore mode:
+
+```
+./lunar.sh -s audit_sudo_logfile -u 31_05_2025_15_13_53 -8
+
+# SYSTEM INFORMATION:
+
+Platform:   QEMU
+Processor:  aarch64
+Machine:    aarch64
+Vendor:     Ubuntu
+Name:       Linux
+Release:    24.04
+Version:    24
+Update:     04
+Minor Rev:  2
+Codename:   noble
+
+Running:    In Restore mode (changes will be made to system)
+Setting:    Restore date 31_05_2025_15_13_53
+
+Auditing:   Selecting audit_sudo_logfile
+Module:     funct_audit_select
+# Module: audit_sudo_logfile
+#
+# Check sudo logfile
+#
+# Refer to Section(s) 5.2.3 Page(s) 585-7 CIS Ubuntu 24.04 Benchmark v1.0.0
+
+Module:     audit_sudo_logfile
+Checking:   Sudo logfile
+Module:     check_file_value_with_position
+Module:     restore_file
+Restoring:  rm "/etc/sudoers.d/logfile"
+Executing:  rm "/etc/sudoers.d/logfile"
+Module:     check_file_perms
+
+ \    /\    Tests:      1
+  )  ( ')   Restores:   1
+ (  /  )
+  \(__)|    Reboot:     Not Required
 ```
 
 Print documentation regarding apache based tests:
