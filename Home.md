@@ -17,11 +17,31 @@ based on the date (see Examples below).
 
 Supported Operating Systems:
 
-Linux (Red Hat 5.x, Red Hat 6.x, Debian, and Ubuntu), Solaris (6,7,8,9,10 and 11), and Mac OS X
+- Linux
+  - Rocky Linux
+  - RHEL
+  - Centos
+  - Scientific Linux
+  - SLES
+  - Debian
+  - Ubuntu
+  - Amazon Linux
+- Solaris
+- Mac OS X
+- FreeBSD (needs more testing)
+- AIX (needs more testing)
+- ESXi (initial support - some tests)
 
 Supported Services:
 
-AWS
+- AWS
+- Azure (not complete)
+- Docker
+- Kubernetes (not complete)
+- Apache (not complete)
+
+See the [README's Supported Operating Systems / Services section](https://github.com/lateralblast/lunar#supported-operating-systems)
+for the canonical, up to date list.
 
 More Information
 ----------------

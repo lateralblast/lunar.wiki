@@ -18,8 +18,8 @@ switch(s):
   Run in dryrun mode
 -8|--usesudo)
   Use sudo
--9|--shellcheck)
-  Run shellcheck against script
+-9|--checkenv)
+  Run a selected environment check (for example, shellcheck)
 -0|--force)
   Force action
 -a|--audit)

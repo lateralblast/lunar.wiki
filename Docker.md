@@ -124,7 +124,7 @@ Passes:    27
 Warnings:  18
 ```
 
-Perform all AWS reports:
+Perform all Docker reports:
 
 ```
 $ ./lunar.sh -d

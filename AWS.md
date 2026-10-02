@@ -23,21 +23,44 @@ List AWS reports:
 ```
 $ ./lunar.sh -W
 
-AWS Foundation Security Tests:
+AWS Security Tests:
 
-audit_aws_access_keys
-audit_aws_config
-audit_aws_creds
-audit_aws_iam
-audit_aws_iam_policies
-audit_aws_keys
-audit_aws_logging
-audit_aws_mfa
-audit_aws_monitoring
-audit_aws_password_policy
-audit_aws_sns
-audit_aws_support_role
-audit_aws_vpcs
+./modules/aws/database/audit_aws_ec
+./modules/aws/database/audit_aws_rec_ec
+./modules/aws/database/audit_aws_rds
+./modules/aws/database/audit_aws_rec_rds
+./modules/aws/database/audit_aws_rec_redshift
+./modules/aws/database/audit_aws_redshift
+./modules/aws/database/audit_aws_rec_dynamodb
+./modules/aws/config/audit_aws_cf
+./modules/aws/config/audit_aws_support_role
+./modules/aws/config/audit_aws_config
+./modules/aws/security/audit_aws_password_policy
+./modules/aws/security/audit_aws_mfa
+./modules/aws/security/audit_aws_iam
+./modules/aws/security/audit_aws_sgs
+./modules/aws/security/audit_aws_access_keys
+./modules/aws/security/audit_aws_keys
+./modules/aws/security/audit_aws_certs
+./modules/aws/security/audit_aws_creds
+./modules/aws/network/audit_aws_vpcs
+./modules/aws/network/audit_aws_dns
+./modules/aws/network/audit_aws_rec_vpcs
+./modules/aws/storage/audit_aws_cdn
+./modules/aws/storage/audit_aws_s3
+./modules/aws/compute/audit_aws_ses
+./modules/aws/compute/audit_aws_es
+./modules/aws/compute/audit_aws_rec_es
+./modules/aws/compute/audit_aws_rec_elb
+./modules/aws/compute/audit_aws_rec_ec2
+./modules/aws/compute/audit_aws_ec2
+./modules/aws/compute/audit_aws_elb
+./modules/aws/logging/audit_aws_monitoring
+./modules/aws/logging/audit_aws_rec_monitoring
+./modules/aws/logging/audit_aws_logging
+./modules/aws/logging/audit_aws_sns
+./modules/aws/logging/audit_aws_rec_inspector
+./modules/aws/logging/audit_aws_inspector
 ```
 
 Perform a specific AWS report:
